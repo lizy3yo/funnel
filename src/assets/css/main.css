@@ -130,7 +130,8 @@ ul, ol { padding: 0; list-style: none; }
 .player[data-state="preview"] .ic-play, .player[data-state="muted"] .ic-play { display: none; }
 .player[data-state="preview"] .ic-sound, .player[data-state="muted"] .ic-sound { display: block; }
 .cover__main:active .cover__btn { transform: scale(.94); }
-.cover__text { display: grid; gap: 2px; padding: 8px 14px; border-radius: var(--r-sm); background: rgba(2, 8, 18, .75); }
+.cover__text { display: grid; gap: 2px; padding: 8px 14px; border-radius: var(--r-sm); background: rgba(2, 8, 18, .75);
+  width: 15.5rem; max-width: calc(100% - 32px); } /* fixed width: swapping the overlay text never moves anything (CLS 0) */
 .cover__text strong { font: 700 16px/1.25 var(--display); letter-spacing: -.01em; }
 .cover__text span { font-size: 13px; color: rgba(255, 255, 255, .82); }
 .cover__alt {
