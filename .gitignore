@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.lighthouse-tmp/
+.lighthouse-tmp.json
+.claude/

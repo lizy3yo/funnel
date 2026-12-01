@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>You’re In: One Last Step | Compass AI</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0A1F3D">
+  <meta name="color-scheme" content="light">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A1F3D'/%3E%3Cpath d='M16 6l4 10h-8z' fill='%23FF8A1F'/%3E%3Cpath d='M16 26l4-10h-8z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/sora-var.woff2" crossorigin>
+  <link rel="preconnect" href="https://stream.mux.com">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script type="module" src="assets/js/thank-you.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 010 6M18 6.5a7.6 7.6 0 010 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></symbol>
+    <symbol id="i-back10" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="15.2" text-anchor="middle" font-size="7.5" font-weight="700" font-family="Arial,sans-serif" fill="currentColor">10</text></symbol>
+    <symbol id="i-restart" viewBox="0 0 24 24"><path d="M6 5v14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M18.5 5.5v13L8.5 12z" fill="currentColor"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.5 4-2 1.3a10.5 10.5 0 006.5 6.5l1.3-2 4 1.5v2.6a2 2 0 01-2.1 2A16.5 16.5 0 014.6 5.6a2 2 0 012-2.1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <header class="header">
+    <a class="logo" href="./" aria-label="Compass AI home">
+      <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M16 6l4 10h-8z" fill="#FF8A1F"/><path d="M16 26l4-10h-8z" fill="#fff"/></svg>
+      Compass AI
+    </a>
+  </header>
+
+  <main id="main">
+    <section class="ty" aria-labelledby="headline">
+      <div class="ty__inner">
+        <div class="ty__head">
+          <span class="ty__check" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+          <h1 class="ty__title" id="headline">You’re in<span data-name></span>. One last step: answer our call.</h1>
+          <p class="ty__sub">Your free access is reserved. It’s activated on a short call with your setup specialist.</p>
+        </div>
+
+        <!-- Contact rate: after a lead, the number that matters is an answered call -->
+        <section class="call" aria-labelledby="call-title">
+          <div class="call__top">
+            <span class="call__ic" aria-hidden="true"><svg><use href="#i-phone"/></svg></span>
+            <div>
+              <h2 class="call__title" id="call-title">Expect a call from <span data-call-from>an Australian number</span></h2>
+              <p class="call__text">Check your number and pick a time that suits you.</p>
+            </div>
+          </div>
+
+          <div class="savecard" data-savecard hidden>
+            <div>
+              <b>Save our number so you know it’s us</b>
+              <span>We’ll call from <span class="savecard__num" data-caller></span></span>
+            </div>
+            <button type="button" class="btn btn--save" data-vcard>Save contact</button>
+          </div>
+
+          <div class="numbox" data-numbox>
+            <div>
+              <span class="numbox__label">We’ll call</span>
+              <span class="numbox__num" data-num>your mobile</span>
+            </div>
+            <button type="button" class="link-btn" data-edit>Change</button>
+          </div>
+          <form class="numedit" data-numedit hidden novalidate>
+            <div class="field">
+              <label for="ph">Mobile number</label>
+              <div class="phone">
+                <select id="cc" aria-label="Country code"></select>
+                <input id="ph" type="tel" inputmode="tel" autocomplete="tel-national" aria-describedby="ph-err">
+              </div>
+              <p class="field__err" id="ph-err"></p>
+            </div>
+            <button type="submit" class="btn">Save my number</button>
+          </form>
+
+          <div class="slots-pick" data-picker>
+            <p class="slots-pick__label" id="day-label">Best day for your call</p>
+            <div class="chips" role="group" aria-labelledby="day-label" data-days></div>
+            <p class="slots-pick__label" id="win-label">Best time</p>
+            <div class="windows" role="group" aria-labelledby="win-label" data-windows>
+              <button type="button" class="chip chip--now" aria-pressed="false" data-win="now">Call me now<small>as soon as possible</small></button>
+              <button type="button" class="chip" aria-pressed="false" data-win="morning">Morning<small>9am–12pm</small></button>
+              <button type="button" class="chip" aria-pressed="false" data-win="afternoon">Afternoon<small>12–5pm</small></button>
+              <button type="button" class="chip" aria-pressed="false" data-win="evening">Evening<small>5–8pm</small></button>
+            </div>
+            <button type="button" class="btn btn--big" data-book disabled>Book My Free Call</button>
+          </div>
+          <div class="booked" data-booked hidden aria-live="polite">
+            <svg aria-hidden="true"><use href="#i-check"/></svg>
+            <span><b data-booked-title>Call booked</b><span data-booked-text></span></span>
+            <button type="button" class="link-btn" data-ics>Add to my calendar</button>
+          </div>
+        </section>
+
+        <div class="ty__video">
+          <h2 class="ty__videotitle">Before your call, watch this short video</h2>
+          <div class="player" data-player data-state="idle" style="--progress:0">
+            <img class="player__poster" src="assets/img/poster-ty-768.webp" width="768" height="432" alt="" decoding="async" fetchpriority="high">
+            <video class="player__video" playsinline preload="none" disableremoteplayback aria-label="What happens on your setup call"></video>
+            <div class="player__cover">
+              <button class="cover__main" type="button" data-cover-main>
+                <span class="cover__btn" aria-hidden="true"><svg class="ic-play"><use href="#i-play"/></svg><svg class="ic-sound"><use href="#i-sound"/></svg></span>
+                <span class="cover__text"><strong data-cover-title>Click to watch</strong><span data-cover-sub>What happens on your call</span></span>
+              </button>
+              <button class="cover__alt" type="button" data-cover-alt hidden>Start from the beginning</button>
+              <span class="player__spinner" aria-hidden="true"></span>
+            </div>
+            <div class="player__controls">
+              <button type="button" class="ctl" data-toggle aria-label="Pause"><svg class="ic-pause"><use href="#i-pause"/></svg><svg class="ic-play"><use href="#i-play"/></svg></button><button type="button" class="ctl" data-rewind aria-label="Back 10 seconds" title="Back 10 seconds"><svg><use href="#i-back10"/></svg></button><button type="button" class="ctl" data-restart aria-label="Restart from the beginning" title="Restart from the beginning"><svg><use href="#i-restart"/></svg></button>
+              <span class="ctl__time" aria-hidden="true"></span>
+              <button type="button" class="ctl" data-fs aria-label="Full screen"><svg><use href="#i-expand"/></svg></button>
+            </div>
+            <div class="player__progress" aria-hidden="true"><span></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="next-title">
+      <div class="wrap wrap--narrow">
+        <h2 class="h2" id="next-title">What happens next</h2>
+        <ol class="timeline">
+          <li class="is-done"><span class="dot"><svg><use href="#i-check"/></svg></span><div><h3>Your spot is reserved</h3><p>Your details are with our setup team.</p></div></li>
+          <li class="is-next"><span class="dot">2</span><div><h3>Answer your setup call</h3><p>A short call to set up your access and answer your questions.</p></div></li>
+          <li><span class="dot">3</span><div><h3>Choose your approach</h3><p>Set your limits with your specialist. You decide if and how you go ahead.</p></div></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" data-sheet hidden>
+    <h2 class="sheet__title" id="sheet-title">When should we call you?</h2>
+    <p class="sheet__text">Pick a time and we’ll call you then. It takes one tap.</p>
+    <button type="button" class="btn btn--big" data-sheet-go>Pick My Call Time</button>
+    <button type="button" class="link-btn" data-sheet-close style="justify-self:center">Not now</button>
+  </div>
+  <div class="sheet-backdrop" data-sheet-backdrop hidden></div>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p class="footer__logo">Compass AI</p>
+      <nav class="footer__links" aria-label="Legal">
+        <a href="legal.html#privacy">Privacy Policy</a>
+        <a href="legal.html#terms">Terms and Conditions</a>
+        <a href="legal.html#disclaimer">Results Disclaimer</a>
+        <a href="legal.html#cookies">Cookie Policy</a>
+      </nav>
+      <p class="footer__risk"><strong>Risk warning:</strong> Trading financial products involves significant risk and may not be suitable for everyone. You could lose some or all of the money you invest. Only trade with money you can afford to lose.</p>
+      <p>This site is not a part of Facebook, Meta Platforms Inc., Instagram, YouTube, Google, or TikTok, and is not endorsed by any of them in any way.</p>
+      <p>britequant © <span data-year>2026</span>. All rights reserved</p>
+    </div>
+  </footer>
+</body>
+</html>

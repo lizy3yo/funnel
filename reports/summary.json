@@ -1,0 +1,62 @@
+[
+  {
+    "page": "vsl",
+    "device": "mobile",
+    "performance": 99,
+    "runs": "97/99/99",
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "FCP": "0.9 s",
+    "LCP": "1.8 s",
+    "TBT": "100 ms",
+    "CLS": "0.001",
+    "SI": "1.0 s",
+    "weight": "Total size was 510 KiB"
+  },
+  {
+    "page": "vsl",
+    "device": "desktop",
+    "performance": 100,
+    "runs": "100/100/100",
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "FCP": "0.2 s",
+    "LCP": "0.4 s",
+    "TBT": "0 ms",
+    "CLS": "0",
+    "SI": "0.5 s",
+    "weight": "Total size was 510 KiB"
+  },
+  {
+    "page": "thank-you",
+    "device": "mobile",
+    "performance": 100,
+    "runs": "100/100/100",
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 54,
+    "FCP": "0.9 s",
+    "LCP": "0.9 s",
+    "TBT": "90 ms",
+    "CLS": "0",
+    "SI": "1.0 s",
+    "weight": "Total size was 184 KiB"
+  },
+  {
+    "page": "thank-you",
+    "device": "desktop",
+    "performance": 100,
+    "runs": "100/100/100",
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 54,
+    "FCP": "0.2 s",
+    "LCP": "0.4 s",
+    "TBT": "0 ms",
+    "CLS": "0",
+    "SI": "0.3 s",
+    "weight": "Total size was 184 KiB"
+  }
+]
