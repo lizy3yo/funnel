@@ -1,5 +1,5 @@
 import { CONFIG } from '../config.js';
-import { local, fmtTime, injectScript, prefetch, onIdle, reducedMotion, track } from './core.js';
+import { local, fmtTime, injectScript, prefetch, onEngage, reducedMotion, track } from './core.js';
 
 /**
  * Lightweight VSL player.
@@ -64,8 +64,10 @@ export function createPlayer(root, opts = {}) {
   const conn = navigator.connection || {};
   const allowPreview = o.previewSrc && !conn.saveData && !/2g/.test(conn.effectiveType || '') && !reducedMotion();
 
+  // Starts on first engagement (or after 6s), never during page load: the poster is already on screen,
+  // and decoding video while the page loads is what blocks slow phones.
   if (allowPreview && !resumeFrom) {
-    onIdle(() => {
+    onEngage(() => {
       if (mainStarted) return;
       video.muted = true;
       video.loop = true;
@@ -84,7 +86,7 @@ export function createPlayer(root, opts = {}) {
           else video.pause();
         }, { threshold: 0.2 }).observe(root);
       }
-    }, 3000);
+    }, 6000);
   }
   // Native HLS only on Apple WebKit (iOS/iPadOS/macOS Safari): it's the most reliable there and lets play()
   // run synchronously inside the tap. Some Chromium builds answer "maybe" to canPlayType but can't play it.
@@ -92,7 +94,7 @@ export function createPlayer(root, opts = {}) {
   const hasMSE = !!(window.MediaSource || window.ManagedMediaSource);
   const useNative = (isAppleWebKit || !hasMSE) && !!video.canPlayType('application/vnd.apple.mpegurl');
   // Warm the HLS library in the HTTP cache (no parse cost) so the tap → sound is instant.
-  if (!useNative) onIdle(() => prefetch(CONFIG.video.hlsLib), 4000);
+  if (!useNative) onEngage(() => setTimeout(() => prefetch(CONFIG.video.hlsLib), 1500), 8000);
 
   /* ---------- Main video ---------- */
   async function startMain(from = 0) {

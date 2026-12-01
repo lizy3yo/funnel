@@ -87,10 +87,30 @@ export function metaIds() {
 export const newEventId = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`);
 
 /* ---------- Small utilities ---------- */
-export function onIdle(fn, timeout = 2000) {
-  const run = () => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout }) : setTimeout(fn, 200));
+/** Run fn after the page has loaded, waited `delay` ms, and the main thread is idle. */
+export function onIdle(fn, delay = 0) {
+  const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 2000 }) : setTimeout(fn, 50));
+  const run = () => setTimeout(idle, delay);
   if (document.readyState === 'complete') run();
   else addEventListener('load', run, { once: true });
+}
+
+/**
+ * "Load on engagement": run fn on the visitor's first scroll / touch / pointer move / key press
+ * (real people do this within a second or two), or after `fallback` ms if they don't.
+ * Keeps heavy work (video decoding, third-party scripts) out of the page-load window.
+ */
+export function onEngage(fn, fallback = 6000) {
+  let done = false;
+  const events = ['pointerdown', 'pointermove', 'touchstart', 'scroll', 'wheel', 'keydown'];
+  const go = () => {
+    if (done) return;
+    done = true;
+    events.forEach((e) => removeEventListener(e, go, true));
+    'requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 1000 }) : setTimeout(fn, 0);
+  };
+  events.forEach((e) => addEventListener(e, go, { capture: true, passive: true, once: true }));
+  onIdle(go, fallback);
 }
 
 export function injectScript(src) {

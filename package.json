@@ -7,7 +7,7 @@
     "serve": "node serve.mjs dist 5173",
     "lighthouse": "node scripts/lighthouse.mjs",
     "screens": "node scripts/screens.mjs",
-    "test": "node scripts/test-api.mjs && node scripts/qa-proof-contact.mjs && node scripts/qa-mobile.mjs && node scripts/qa-viewport.mjs && node scripts/qa-legal-back.mjs"
+    "test": "node scripts/test-api.mjs && node scripts/qa-proof-contact.mjs && node scripts/qa-mobile.mjs && node scripts/qa-viewport.mjs && node scripts/qa-legal-back.mjs && node scripts/qa-engage.mjs"
   },
   "keywords": [],
   "author": "",
